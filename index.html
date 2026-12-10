@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ft.studeo — A new space is taking shape.</title>
+  <meta name="description" content="ft.studeo — We're putting the finishing touches on our website. We look forward to sharing it with you." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Noto+Sans+Arabic:wght@500;600&family=Noto+Sans+JP:wght@500;600&family=Noto+Sans+SC:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111211;
+      --bg-elevated: #181a18;
+      --text-primary: #f2f1ec;
+      --text-secondary: #9c9e98;
+      --accent-lime: #b8e36d;
+      --accent-lime-glow: rgba(184, 227, 109, 0.35);
+      --border-subtle: rgba(242, 241, 236, 0.14);
+      --orbit-line: rgba(242, 241, 236, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================
+       CINEMATIC PRELOADER (Combined Video 1 + 2)
+       ========================================= */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0a0b0a;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Architectural drafting grid lines behind intro */
+    .draft-grid {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.35;
+    }
+
+    .draft-line-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242,241,236,0.18), transparent);
+      transform: scaleX(0);
+      animation: drawHorizontal 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .draft-line-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(242,241,236,0.18), transparent);
+      transform: scaleY(0);
+      animation: drawVertical 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .draft-diag {
+      position: absolute;
+      width: 140%;
+      height: 1px;
+      top: 50%;
+      left: -20%;
+      background: linear-gradient(90deg, transparent, rgba(184,227,109,0.22), transparent);
+      transform: rotate(-28deg) scaleX(0);
+      animation: drawDiag 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+
+    @keyframes drawHorizontal {
+      to { transform: scaleX(1); }
+    }
+    @keyframes drawVertical {
+      to { transform: scaleY(1); }
+    }
+    @keyframes drawDiag {
+      to { transform: rotate(-28deg) scaleX(1); }
+    }
+
+    /* Phase 1: Multilingual Greeting Switcher (from Video 2) */
+    #greeting-stage {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    #greeting-stage.fade-out {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.96);
+    }
+
+    #greeting-word {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.25rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #greeting-word.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Phase 2: Architectural Brand Reveal (from Video 1) */
+    #brand-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #brand-stage.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 0.92;
+      position: relative;
+    }
+
+    .brand-top {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+    }
+
+    .brand-dot {
+      display: inline-block;
+      width: 0.24em;
+      height: 0.24em;
+      border-radius: 50%;
+      background-color: var(--text-primary);
+      margin-left: 0.06em;
+      transition: background-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #brand-stage.lime-ignite .brand-dot {
+      background-color: var(--accent-lime);
+      box-shadow: 0 0 24px var(--accent-lime), 0 0 48px var(--accent-lime-glow);
+      transform: scale(1.18);
+    }
+
+    .brand-bottom {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 8vw, 5.2rem);
+      letter-spacing: -0.04em;
+      color: var(--text-primary);
+      margin-top: -0.04em;
+    }
+
+    .brand-sub {
+      margin-top: 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+    }
+
+    #brand-stage.lime-ignite .brand-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skip-intro {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .skip-intro:hover {
+      color: var(--text-primary);
+      border-color: rgba(242, 241, 236, 0.35);
+      background: rgba(242, 241, 236, 0.04);
+    }
+
+    /* =========================================
+       MAIN COMING SOON PAGE (Reference 84512.png)
+       ========================================= */
+    .page-wrapper {
+      min-height: 100vh;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 44px) clamp(24px, 5vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-wrapper.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .header-logo .dot {
+      color: var(--accent-lime);
+      margin: 0 1px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-lime);
+      box-shadow: 0 0 10px var(--accent-lime);
+      animation: pulseDot 2.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Main Hero Section */
+    main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: clamp(40px, 6vw, 80px);
+      padding: clamp(48px, 8vh, 96px) 0;
+    }
+
+    .hero-copy {
+      max-width: 580px;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-lime);
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: clamp(2.85rem, 6.2vw, 4.85rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    h1 em {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .subcopy {
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(242, 241, 236, 0.03);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .replay-btn:hover {
+      border-color: var(--accent-lime);
+      background: rgba(184, 227, 109, 0.08);
+      color: var(--accent-lime);
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--text-primary);
+      color: #111211;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      background: var(--accent-lime);
+      transform: translateY(-1px);
+    }
+
+    /* Orbital 3D Lime Sphere Graphic (Matching Reference 84512.png) */
+    .orbital-stage {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .outer-ring {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      border: 1px solid var(--orbit-line);
+      animation: slowSpin 38s linear infinite;
+    }
+
+    .outer-ring::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-lime);
+      box-shadow: 0 0 12px var(--accent-lime);
+      transform: translateX(-50%);
+    }
+
+    .elliptical-orbit {
+      position: absolute;
+      width: 96%;
+      height: 36%;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 241, 236, 0.24);
+      transform: rotate(-28deg);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .lime-sphere {
+      position: relative;
+      width: 56%;
+      height: 56%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 34% 30%,
+        #e5f8bc 0%,
+        #bce572 34%,
+        #84b43e 72%,
+        #4e731e 100%
+      );
+      box-shadow:
+        inset -16px -20px 36px rgba(15, 24, 8, 0.65),
+        inset 10px 10px 24px rgba(255, 255, 255, 0.45),
+        0 24px 64px rgba(184, 227, 109, 0.16);
+      z-index: 2;
+      animation: floatSphere 6s ease-in-out infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes floatSphere {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .footer-left {
+      color: var(--text-secondary);
+    }
+
+    .footer-right {
+      text-align: right;
+      color: var(--accent-lime);
+      font-weight: 500;
+    }
+
+    .footer-right span {
+      display: block;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Responsive Mobile Layout (Matching Reference 84512.png) */
+    @media (max-width: 860px) {
+      main {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding: 36px 0 28px;
+        gap: 44px;
+      }
+
+      .orbital-stage {
+        max-width: 290px;
+      }
+
+      footer {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CINEMATIC INTRO OVERLAY (Video 2 Greetings + Video 1 Architectural Reveal) -->
+  <div id="intro-overlay" aria-label="Intro animation">
+    <div class="draft-grid">
+      <div class="draft-line-h" style="top: 32%;"></div>
+      <div class="draft-line-h" style="top: 68%;"></div>
+      <div class="draft-line-v" style="left: 28%;"></div>
+      <div class="draft-line-v" style="left: 72%;"></div>
+      <div class="draft-diag"></div>
+    </div>
+
+    <!-- Stage 1: Multilingual Greeting -->
+    <div id="greeting-stage">
+      <span id="greeting-word">Hello</span>
+    </div>
+
+    <!-- Stage 2: Stacked Architectural Brand Reveal -->
+    <div id="brand-stage">
+      <div class="brand-lockup">
+        <div class="brand-top">ft<span class="brand-dot"></span></div>
+        <div class="brand-bottom">studeo</div>
+      </div>
+      <div class="brand-sub">LUMEN BY MUHAMED</div>
+    </div>
+
+    <button class="skip-intro" id="skip-btn" type="button">Skip Intro</button>
+  </div>
+
+  <!-- MAIN COMING SOON LANDING PAGE -->
+  <div class="page-wrapper" id="main-page">
+    <header>
+      <a class="header-logo" id="logo-replay" title="Replay intro">ft<span class="dot">.</span>studeo</a>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Website in progress
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-copy">
+        <span class="eyebrow">Coming Soon</span>
+        <h1>A new space<br>is taking <em>shape.</em></h1>
+        <p class="subcopy">
+          We’re putting the finishing touches on our website. We look forward to sharing it with you.
+        </p>
+        <div class="hero-actions">
+          <a href="mailto:hello@ftstudeo.com" class="contact-link">Get in touch</a>
+          <button type="button" class="replay-btn" id="replay-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Replay Intro
+          </button>
+        </div>
+      </section>
+
+      <section class="orbital-stage" aria-hidden="true">
+        <div class="outer-ring"></div>
+        <div class="elliptical-orbit"></div>
+        <div class="lime-sphere"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-left">
+        © <span id="year"></span> ft.studeo
+      </div>
+      <div class="footer-right">
+        A little more time.
+        <span>A whole new website.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const greetings = [
+      { text: 'Hello', lang: 'en' },
+      { text: 'مرحباً', lang: 'ar' },
+      { text: 'こんにちは', lang: 'ja' },
+      { text: '你好', lang: 'zh' }
+    ];
+
+    const overlay = document.getElementById('intro-overlay');
+    const greetingStage = document.getElementById('greeting-stage');
+    const greetingWord = document.getElementById('greeting-word');
+    const brandStage = document.getElementById('brand-stage');
+    const mainPage = document.getElementById('main-page');
+    const skipBtn = document.getElementById('skip-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const logoReplay = document.getElementById('logo-replay');
+
+    let timers = [];
+
+    function clearAllTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function finishIntro() {
+      clearAllTimers();
+      overlay.classList.add('hidden');
+      mainPage.classList.add('revealed');
+    }
+
+    function runIntro() {
+      clearAllTimers();
+      overlay.classList.remove('hidden');
+      mainPage.classList.remove('revealed');
+      greetingStage.classList.remove('fade-out');
+      brandStage.classList.remove('active', 'lime-ignite');
+      greetingWord.classList.remove('visible');
+
+      let elapsed = 120;
+      const stepDuration = 520;
+
+      // Cycle through Hello -> مرحباً -> こんにちは -> 你好
+      greetings.forEach((item, index) => {
+        timers.push(setTimeout(() => {
+          greetingWord.textContent = item.text;
+          greetingWord.setAttribute('lang', item.lang);
+          greetingWord.classList.add('visible');
+        }, elapsed));
+
+        timers.push(setTimeout(() => {
+          greetingWord.classList.remove('visible');
+        }, elapsed + stepDuration - 140));
+
+        elapsed += stepDuration;
+      });
+
+      // Transition to ft.studeo architectural lockup
+      timers.push(setTimeout(() => {
+        greetingStage.classList.add('fade-out');
+        brandStage.classList.add('active');
+      }, elapsed + 60));
+
+      // Ignite signature lime dot + sub-caption
+      timers.push(setTimeout(() => {
+        brandStage.classList.add('lime-ignite');
+      }, elapsed + 680));
+
+      // Reveal Coming Soon landing page
+      timers.push(setTimeout(() => {
+        finishIntro();
+      }, elapsed + 2250));
+    }
+
+    skipBtn.addEventListener('click', finishIntro);
+    replayBtn.addEventListener('click', runIntro);
+    logoReplay.addEventListener('click', runIntro);
+
+    window.addEventListener('DOMContentLoaded', runIntro);
+  </script>
+</body>
+</html>
