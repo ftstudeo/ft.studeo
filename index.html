@@ -714,7 +714,7 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
     var walkMat = new THREE.MeshStandardMaterial({ color: 0x24262d, roughness: 0.8 });
     [-1, 1].forEach(function (side) { var w = new THREE.Mesh(new THREE.BoxGeometry(4, 0.22, 260), walkMat); w.position.set(side * 7, 0.11, -105); scene.add(w); });
     var dashMat = new THREE.MeshBasicMaterial({ color: 0x4d4b42 });
-    for (var z = 18; z > 0; z -= 6) { var d = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 2.6), dashMat); d.position.set(0, 0.015, z); scene.add(d); }
+    [18, 12, 6].concat((function () { var a = []; for (var q = -22; q > -230; q -= 6) a.push(q); return a; })()).forEach(function (z) { var d = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 2.6), dashMat); d.position.set(0, 0.015, z); scene.add(d); });
     var bMat = new THREE.MeshStandardMaterial({ color: 0x15171d, roughness: 0.9 });
     [-1, 1].forEach(function (side) {
       var zc = 16;
