@@ -1031,11 +1031,7 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
   ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown'].forEach(function (ev) { window.addEventListener(ev, function () { lastInput = performance.now(); }, { passive: true }); });
 
   var curCap = -1;
-  var CAPS = [
-    { a: 0.01, b: 0.13, t: 'Every brand starts in the dark.' },
-    { a: 0.15, b: 0.29, t: 'Then someone switches on a light.' },
-    { a: 0.36, b: 0.58, t: 'We build that light.' }
-  ];
+  var CAPS = [];
   function setCap(i) {
     curCap = i; cap.innerHTML = '';
     if (i < 0) return;
