@@ -274,7 +274,7 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
 @keyframes gpop { 0% { opacity: 0; transform: translateY(.14em) scale(.97); letter-spacing: .06em; } 22% { opacity: 1; transform: none; letter-spacing: -.04em; } 78% { opacity: 1; } 100% { opacity: 0; transform: translateY(-.08em); } }
 
 /* road captions + pilot */
-.cap { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: 40%; bottom: 96px; font-family: var(--display); font-weight: 700; font-size: clamp(26px, 4.4vw, 62px); line-height: 1.02; letter-spacing: -.035em; color: var(--ink); text-shadow: 0 4px 30px rgba(0,0,0,.8); pointer-events: none; z-index: 4; }
+.cap { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: 50%; bottom: 96px; font-family: var(--display); font-weight: 700; font-size: clamp(24px, 3.6vw, 52px); line-height: 1.02; letter-spacing: -.035em; color: var(--ink); text-shadow: 0 4px 30px rgba(0,0,0,.8); pointer-events: none; z-index: 4; }
 .cap .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .cap .c { display: inline-block; transform: translateY(110%); animation: capin .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 22ms); }
 @keyframes capin { to { transform: none; } }
@@ -743,7 +743,7 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
     var walkMat = new THREE.MeshStandardMaterial({ color: 0x24262d, roughness: 0.8 });
     [-1, 1].forEach(function (side) { var w = new THREE.Mesh(new THREE.BoxGeometry(4, 0.22, 260), walkMat); w.position.set(side * 7, 0.11, -105); scene.add(w); });
     var dashMat = new THREE.MeshBasicMaterial({ color: 0x4d4b42 });
-    for (var z = 18; z > -230; z -= 6) { var d = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 2.6), dashMat); d.position.set(0, 0.015, z); scene.add(d); }
+    for (var z = 18; z > 0; z -= 6) { var d = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 2.6), dashMat); d.position.set(0, 0.015, z); scene.add(d); }
     var bMat = new THREE.MeshStandardMaterial({ color: 0x15171d, roughness: 0.9 });
     [-1, 1].forEach(function (side) {
       var zc = 16;
@@ -782,6 +782,49 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
       if (ph > 0.94 && ph < 0.955) f = 0.35;
       return f * (0.92 + 0.08 * Math.sin(t * 61));
     }
+    /* HOLA on the centre line: each blink of the lamp turns one dash into a letter */
+    var FONT = "800 250px Outfit, 'Arial Black', Impact, sans-serif";
+    var LET = 'HOLA', slots = [], texes = [];
+    function letterTex(ch, outline) {
+      var c = document.createElement('canvas'); c.width = 256; c.height = 320;
+      var t = new THREE.CanvasTexture(c); t.anisotropy = 8;
+      t._draw = function () {
+        var g = c.getContext('2d'); g.clearRect(0, 0, 256, 320);
+        g.font = FONT; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+        if (outline) { g.lineJoin = 'round'; g.lineWidth = 5; g.strokeStyle = '#fff'; g.shadowColor = 'rgba(255,255,255,.95)'; g.shadowBlur = 16; g.strokeText(ch, 128, 250); g.strokeText(ch, 128, 250); }
+        else { g.fillStyle = '#F3EEE5'; g.fillText(ch, 128, 250); }
+        t.needsUpdate = true;
+      };
+      t._draw(); texes.push(t); return t;
+    }
+    var lgeo = new THREE.PlaneGeometry(4.6, 5.75);
+    for (var si = 0; si < 4; si++) {
+      var sz = -15 + 5 * si;
+      var dm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 2.6), dashMat); dm.position.set(0, 0.015, sz); scene.add(dm);
+      var fm = new THREE.MeshBasicMaterial({ map: letterTex(LET.charAt(si), false), transparent: true, opacity: 0, depthWrite: false });
+      var om = new THREE.MeshBasicMaterial({ map: letterTex(LET.charAt(si), true), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+      var fp = new THREE.Mesh(lgeo, fm), op = new THREE.Mesh(lgeo, om);
+      [fp, op].forEach(function (m, i) { m.rotation.x = -Math.PI / 2; m.position.set(0, 0.04 + i * 0.01, sz); m.scale.x = 0.04; scene.add(m); });
+      slots.push({ dash: dm, fp: fp, op: op, fm: fm, om: om, thr: 0.04 + 0.055 * si, on: false, start: 0, v: 0 });
+    }
+    if (document.fonts && document.fonts.load) { document.fonts.load("800 250px Outfit").then(function () { texes.forEach(function (t) { t._draw(); }); }, function () {}); }
+    function pat(x) { return x < 0.08 ? 0.04 : x < 0.17 ? 1 : x < 0.27 ? 0.05 : x < 0.35 ? 0.9 : x < 0.45 ? 0.08 : 1; }
+    var sched = 0, lastT = 0;
+    /* outlined slabs running to a beacon */
+    var slabs = [], SW = 4.4, SL = 2.4;
+    var sgeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-SW / 2, 0, -SL / 2), new THREE.Vector3(SW / 2, 0, -SL / 2), new THREE.Vector3(SW / 2, 0, SL / 2), new THREE.Vector3(-SW / 2, 0, SL / 2)]);
+    for (var qi = 0; qi < 30; qi++) {
+      var sm2 = new THREE.LineLoop(sgeo, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, fog: false }));
+      sm2.position.set(0, 0.05, -27 - qi * 3.4); scene.add(sm2); slabs.push(sm2);
+    }
+    var BZ = -118;
+    var poleG = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, BZ), new THREE.Vector3(0, 8, BZ)]);
+    var poleM = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, fog: false });
+    scene.add(new THREE.Line(poleG, poleM));
+    var flagM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, fog: false, side: THREE.DoubleSide });
+    var flag = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.5), flagM); flag.position.set(1.3, 7.2, BZ); scene.add(flag);
+    var bGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow.material.map, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, fog: false, opacity: 0 }));
+    bGlow.scale.set(16, 16, 1); bGlow.position.set(0.6, 7.2, BZ); scene.add(bGlow);
     function size() {
       var s = $('stage'), w = s.clientWidth || window.innerWidth, h = s.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -789,12 +832,41 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
     size(); window.addEventListener('resize', size);
     return {
       render: function (p, t) {
-        var s = clamp(p / 0.6, 0, 1), e = sm(0, 0.42, s);
-        camera.position.set(-2 * (1 - sm(0, 0.5, s)), 1.7 + 18.3 * Math.pow(1 - e, 2), -9 - 40 * Math.pow(s, 2));
-        camera.rotation.set(-Math.PI / 2 * (1 - sm(0.02, 0.42, s)), 0, 0.1 * Math.sin(s * Math.PI) * (1 - sm(0.3, 0.6, s)));
-        var level = (1 - sm(0.5, 0.62, p)) * flicker(t);
+        var a = clamp(p / 0.3, 0, 1), sB = clamp((p - 0.3) / 0.3, 0, 1), e = sm(0, 0.42, sB);
+        camera.position.set(-2 * (1 - sm(0, 0.5, sB)), 1.7 + 18.3 * Math.pow(1 - e, 2), -7.5 - 1.5 * a - 40 * sB * sB);
+        camera.rotation.set(-Math.PI / 2 * (1 - sm(0.02, 0.42, sB)), 0, 0.1 * Math.sin(sB * Math.PI) * (1 - sm(0.3, 0.6, sB)) + 0.03 * Math.sin(a * Math.PI));
+        var dt = clamp(t - lastT, 0, 0.1); lastT = t;
+        var blink = 1;
+        slots.forEach(function (sl) {
+          var want = p >= sl.thr;
+          if (want && !sl.on) { sl.on = true; sl.start = Math.max(t, sched); sched = sl.start + 0.6; }
+          else if (!want && sl.on) { sl.on = false; }
+          var tau = t - sl.start;
+          if (sl.on && tau >= 0 && tau < 0.6) blink *= pat(tau);
+          var target = sl.on && tau >= 0.28 ? 1 : 0;
+          sl.v += (target - sl.v) * Math.min(1, dt * (target ? 5 : 9));
+          if (Math.abs(target - sl.v) < 0.002) sl.v = target;
+          sl.flash = sl.on && tau >= 0.28 ? Math.exp(-(tau - 0.28) * 4) : 0;
+        });
+        var level = (1 - sm(0.5, 0.62, p)) * flicker(t) * blink;
         lamp.intensity = 2.4 * level; glow.material.opacity = level;
         var k = 0.25 + 0.75 * level; bulbMat.color.setRGB(k, 0.94 * k, 0.81 * k);
+        var dk = 0.25 + 0.75 * level; dashMat.color.setRGB(0.3 * dk, 0.29 * dk, 0.26 * dk);
+        var o = sm(0.27, 0.34, p), lv = Math.min(1, level);
+        slots.forEach(function (sl) {
+          var e2 = sl.v * sl.v * (3 - 2 * sl.v);
+          sl.fp.scale.x = sl.op.scale.x = 0.04 + 0.96 * e2;
+          sl.fm.opacity = e2 * (1 - o) * Math.min(1, 0.2 + 0.8 * lv + sl.flash);
+          sl.om.opacity = e2 * o * Math.min(1, 0.5 + 0.5 * lv + sl.flash);
+          sl.dash.scale.x = 1 - e2; sl.dash.visible = e2 < 0.98;
+        });
+        var so = sm(0.28, 0.4, p) * (1 - sm(0.52, 0.6, p));
+        for (var qi = 0; qi < slabs.length; qi++) {
+          var w = 0.5 + 0.5 * Math.cos(6.2832 * (qi / 10 - t * 0.5));
+          slabs[qi].material.opacity = so * (0.2 + 0.8 * Math.pow(w, 4));
+        }
+        var bo = so * (0.65 + 0.35 * Math.sin(t * 3));
+        poleM.opacity = so * 0.9; flagM.opacity = bo; bGlow.material.opacity = bo * 0.8;
         renderer.render(scene, camera);
       }
     };
@@ -954,6 +1026,7 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
     setTimeout(function () { greet.style.display = 'none'; }, 900);
   }
   function runGreet() {
+    greet.style.display = 'none'; greetDone = true; return;
     if (reduce) { greet.style.display = 'none'; greetDone = true; return; }
     var i = 0;
     (function next() {
@@ -967,9 +1040,9 @@ button.sk { background: none; border: 0; padding: 0; color: inherit; cursor: poi
 
   var curCap = -1;
   var CAPS = [
-    { a: 0.05, b: 0.24, t: 'Every brand starts in the dark.' },
-    { a: 0.26, b: 0.43, t: 'Then someone switches on a light.' },
-    { a: 0.45, b: 0.6, t: 'We build that light.' }
+    { a: 0.01, b: 0.13, t: 'Every brand starts in the dark.' },
+    { a: 0.15, b: 0.29, t: 'Then someone switches on a light.' },
+    { a: 0.36, b: 0.58, t: 'We build that light.' }
   ];
   function setCap(i) {
     curCap = i; cap.innerHTML = '';
