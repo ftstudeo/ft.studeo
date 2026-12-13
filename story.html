@@ -1003,8 +1003,8 @@ footer .foot a:hover{color:var(--lime)}
 <section class="hero" aria-labelledby="light-title">
 <div class="stage" role="img" aria-label="A woman on horseback rides across a moonlit dune to stand beside a lone rider.">
  <div class="plateau">
-  <div class="land"><div class="panorama"><img class="rider" src="story-rider.png" width="1536" height="1024" fetchpriority="high" alt="">
-  <canvas class="passage" width="672" height="456" aria-hidden="true"></canvas><img hidden class="source-frame" alt="" decoding="async" src="story-passage-0.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-1.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-2.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-3.webp"><div class="sand"></div></div>
+  <div class="land"><div class="panorama"><img class="rider" src="story-dunes.webp" data-src="story-rider.png" width="1536" height="1024" fetchpriority="high" alt="">
+  <canvas class="passage lead" width="672" height="456" aria-hidden="true"></canvas><canvas class="passage companion" width="672" height="456" aria-hidden="true"></canvas><img hidden class="lead-source" alt="" decoding="async" src="story-listen.webp" fetchpriority="high"><img hidden class="lead-source" alt="" decoding="async" src="story-stallion.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-0.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-1.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-2.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-mare.webp"><div class="sand"></div></div>
   <svg class="tracks" viewBox="0 0 600 300" fill="none">
    <g class="track track-a" transform="rotate(19 300 150)">
     <ellipse cx="300" cy="150" rx="280" ry="69" stroke="#f5eac9" stroke-width=".85" pathLength="1"/>
@@ -1261,7 +1261,8 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
  const $=s=>document.querySelector(s);
  const hero=$('.hero'), stage=$('.stage'), plate=$('.plateau'), land=$('.land');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)'), replay=$('#replay');
- const screen=$('.passage'),ctx=screen.getContext('2d'), sheets=[...document.querySelectorAll('.source-frame')];
+ const lead=$('.lead'),front=lead.getContext('2d'),takes=[...document.querySelectorAll('.lead-source')];
+ const screen=$('.companion'),ctx=screen.getContext('2d'), sheets=[...document.querySelectorAll('.source-frame')];
  const pi=Math.PI, span=122,scale=.968, stop=1.55, distance=span*stop/2, end=511, resolution=1.5;
  const clamp=t=>Math.min(1,Math.max(0,t)),smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
  const ridge=x=>{
@@ -1277,7 +1278,12 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
  const loaded=im=>im&&im.complete&&im.naturalWidth>0;
  const ready=im=>im.decode?im.decode():new Promise((ok,err)=>{if(loaded(im))ok();else{im.onload=ok;im.onerror=err}});
  const ground=$('.rider');
- $('.panorama').style.setProperty('--dunes','url('+ground.src+')');
+ const sky=()=>$('.panorama').style.setProperty('--dunes','url('+ground.src+')');
+ sky();
+ function still(){
+   lead.style.visibility='hidden';
+   ground.src=ground.dataset.src;sky();
+ }
  function lines(){
    const key=(hero.classList.contains('together')?'pair':'solo')+(hero.classList.contains('dim')?'-dim':'');
    for(const p of document.querySelectorAll('.verse p'))p.setAttribute('aria-hidden',String(p.dataset.cue!==key));
@@ -1288,11 +1294,11 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
    hero.classList.toggle('together',on);
    lines();
  }
- function ellipse(x,y,w,h,c){
-   ctx.save();ctx.translate(x,y);ctx.scale(w,h);
-   const g=ctx.createRadialGradient(0,0,0,0,0,1);
+ function ellipse(x,y,w,h,c,pen=ctx){
+   pen.save();pen.translate(x,y);pen.scale(w,h);
+   const g=pen.createRadialGradient(0,0,0,0,0,1);
    g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');
-   ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+   pen.fillStyle=g;pen.fillRect(-1,-1,2,2);pen.restore();
  }
  // Landings are absolute points in scene space. Wind carries a light veil of sand west.
  function dust(phase,pos,baseY){
@@ -1314,11 +1320,38 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
      }
    }
  }
+ // A shared ground plane, with independently animated poses rendered from the same camera.
+ let lastLead=-1,lastMare=-1;
+ const restingFrame=(seconds,period,drift)=>Math.floor(80*(seconds/period+.022*Math.sin(seconds*drift)))%80;
+ function pose(pen,sheet,i){
+   pen.drawImage(sheet,i%8*384,Math.floor(i/8)*256,384,256,-238,-248,384,256);
+ }
+ function first(set,i){
+   const key=100*set+i;
+   if(lastLead===key||!loaded(takes[set]))return;
+   lastLead=key;
+   lead.style.transform='translate3d('+((771-264)*100/448)+'%,'+((809-254)*100/304)+'%,0)';
+   front.setTransform(resolution,0,0,resolution,264*resolution,254*resolution);
+   front.clearRect(-264,-254,448,304);
+   ellipse(-16,0,123,5,'rgba(0,2,4,.8)',front);
+   ellipse(-108,0,12,2,'rgba(0,0,0,.68)',front);
+   if(set||i>=23)ellipse(72,0,12,2,'rgba(0,0,0,.68)',front);
+   front.save();
+   front.beginPath();front.rect(-264,-254,448,255);front.clip();
+   front.scale(1.014,1.014);
+   front.imageSmoothingQuality='medium';
+   pose(front,takes[set],i);
+   front.restore();
+   lead.style.visibility='visible';
+ }
  function paint(time,idle){
    const phase=time<0?time-Math.floor(time):time;
-   let index=idle>=0?144+Math.floor((idle%4.2)*48/4.2):Math.min(143,Math.floor(phase*48)+(time<0?0:48));
-   let sheet=sheets[Math.floor(index/48)];
-   if(!loaded(sheet)){sheet=sheets[3];index=144;if(!loaded(sheet))return}
+   const rest=idle>=0;
+   const index=rest?restingFrame(idle,5.36,1.09):Math.min(143,Math.floor(phase*48)+(time<0?0:48));
+   if(rest&&index===lastMare)return;
+   const sheet=sheets[rest?3:Math.floor(index/48)];
+   if(!loaded(sheet))return;
+   lastMare=rest?index:-1;
    const x=world(time),floor=ridge(x)+1.7;
    const grad=Math.atan((ridge(x+70)-ridge(x-70))/140);
    screen.style.transform='translate3d('+((x-264)*100/448)+'%,'+((floor-254)*100/304)+'%,0)';
@@ -1332,11 +1365,14 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
    ctx.closePath();ctx.clip();
    ctx.rotate(grad);ctx.scale(scale,scale);
    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
+   if(rest)pose(ctx,sheet,index);
+   else{
    const frame=index%48;
    ctx.drawImage(sheet,frame%6*480,Math.floor(frame/6)*320,480,320,-238,-248,384,256);
+   }
    ctx.restore();
  }
- let start=-4.9,tempo=1.11,delay=2.78,elapsed=0,last=null,playing=false,visible=true,finished=false,raf=0,idleFrame=-1;
+ let start=-4.9,tempo=1.11,delay=2.78,elapsed=0,last=null,playing=false,visible=true,finished=false,raf=0;
  function sizePath(){
    const left=768-stage.clientWidth/Math.max(1,plate.clientWidth)*768-137;
    start=Math.min(-1.75,((left-end)/scale+distance)/span);
@@ -1351,10 +1387,16 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
    $('.stage').style.setProperty('--push',String(1+(reduced.matches?0:.037*smooth((t-start)/(2-start)))));
    hero.classList.toggle('walking',t>start&&t<1.37);
    together(t>=1.37);
-   if(t>start)paint(t,-1);
+   if(t>start&&t<2)paint(t,-1);
  }
  function endShot(){
-   finished=true;idleFrame=-1;frame(2);paint(2,0);hero.classList.add('at-rest');
+   finished=true;frame(2);
+   if(loaded(takes[1]))first(1,0);
+   else if(loaded(takes[0]))first(0,95);
+   else still();
+   if(loaded(sheets[3]))paint(2,0);
+   else paint(2,-1);
+   hero.classList.add('at-rest');
  }
  function tick(ms){
    raf=0;
@@ -1364,9 +1406,14 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
    const t=start+(elapsed-delay)/tempo;
    if(t>=2){
      if(!finished)endShot();
-     const idle=(t-2)*tempo,n=Math.floor(idle*48/4.2);
-     if(n!==idleFrame){paint(2,idle);idleFrame=n}
-   }else if(elapsed>=delay)frame(t);
+     const idle=(t-2)*tempo;
+     // Separate cadences and slow phase changes keep their gestures out of sync.
+     first(1,restingFrame(idle,6.41,.77));
+     paint(2,idle);
+   }else{
+     first(0,Math.round(95*clamp(elapsed/(delay+tempo*(2-start)))));
+     if(elapsed>=delay)frame(t);
+   }
    raf=requestAnimationFrame(tick);
  }
  function resume(){
@@ -1375,15 +1422,21 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
  let run=0;
  function play(again){
    cancelAnimationFrame(raf);raf=0;playing=false;last=null;elapsed=0;finished=false;
+   lastLead=lastMare=-1;
    delay=again?1.05:2.78;
    hero.classList.remove('at-rest','walking');
    screen.style.visibility='hidden';ctx.resetTransform();ctx.clearRect(0,0,screen.width,screen.height);sizePath();frame(start);
    const current=++run;
-   const loadSet=reduced.matches?[ground,sheets[3]]:[ground,...sheets];
+   const loadSet=reduced.matches?[ground,sheets[3],takes[1]]:[ground,...takes,...sheets];
+   if(!reduced.matches)ready(takes[0]).then(()=>{
+     if(current===run&&!finished&&!playing)first(0,0);
+   }).catch(()=>{});
    Promise.allSettled(loadSet.map(ready)).then(()=>{
      if(current!==run)return;
      screen.style.visibility='visible';
-     if(reduced.matches||sheets.slice(0,3).some(im=>!loaded(im))){endShot();return}
+     if(!loaded(ground)){still();return}
+     if(reduced.matches||!loadSet.every(loaded)){endShot();return}
+     first(0,0);
      playing=true;resume();
    });
  }
