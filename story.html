@@ -920,7 +920,7 @@ footer .foot a:hover{color:var(--lime)}
 @media(prefers-reduced-motion:reduce){.tracks circle{display:none}}
 
 </style><style>
-.land,.panorama,.companion{position:absolute;inset:0;width:100%;height:100%}
+.land,.panorama{position:absolute;inset:0;width:100%;height:100%}
 .land{transform:translateX(var(--shift,0%))}
 .hero .land .rider{filter:none;mask-image:none;-webkit-mask-image:none}
 .panorama{filter:brightness(1.06);transition:filter 1.55s}
@@ -929,7 +929,6 @@ footer .foot a:hover{color:var(--lime)}
 .panorama:after{transform:translateX(99.98%) scaleX(-1)}
 .tracks{left:calc(48.5% + var(--orbit-shift,0%));transform:translate(-50%,-50%) scale(var(--orbit-scale,1),1)}
 .tracks ellipse{stroke-width:1.1}
-.companion{overflow:visible}
 .signature i+i{transform-origin:left;rotate:none;background:linear-gradient(90deg,var(--gold),transparent)}
 .signature i+i:after{right:auto;left:-1px}
 .verse p span{top:64%;transform:translateY(-50%);text-wrap:balance}
@@ -957,10 +956,6 @@ footer .foot a:hover{color:var(--lime)}
 @media(max-height:600px) and (orientation:landscape){#replay{bottom:10%;left:81%;font-size:10px}}
 @media(prefers-reduced-motion:reduce){#replay{display:none}}
 .sand{inset:0 -28%}
-#near-legs{fill:#0d141c}
-#near-legs path{fill:#0e151c}
-#mount path:last-child{opacity:.4}
-#traveller{filter:blur(.32px)}
 .tracks ellipse{stroke-width:.87}
 @media(min-aspect-ratio:5/4) and (orientation:landscape){
  .hero.walking .verse p[data-cue^=solo]{opacity:0;filter:blur(4px);transition-delay:0s}
@@ -975,6 +970,24 @@ footer .foot a:hover{color:var(--lime)}
 @media(min-aspect-ratio:21/10){
  .plateau{width:100cqw}
  .rider{mask-image:none;-webkit-mask-image:none}
+}
+.passage{position:absolute;left:0;top:0;width:29.1666666667%;height:29.6875%;pointer-events:none;visibility:hidden;will-change:transform}
+.land{will-change:transform}
+.source-frame{display:none}
+.stage{transform-origin:50% 68%;scale:var(--push,1)}
+.hero.at-rest .land,.hero.at-rest .passage{will-change:auto}
+#replay{bottom:11.15%}
+@media (max-aspect-ratio:5/4){#replay{bottom:10%}}
+@media (max-height:620px) and (orientation:portrait){#replay{bottom:11%}}
+@media (min-aspect-ratio:5/4) and (max-aspect-ratio:3/2){
+ .hero.together .verse p[data-cue^=pair] span{width:22%}
+}
+@media(prefers-reduced-motion:reduce){.stage{scale:1}}
+/* Match the distant depth of field. Feather the reflected edge during the pan. */
+.passage{filter:blur(clamp(.35px,.043vw,1.1px)) brightness(1.04)}
+@media(min-aspect-ratio:5/4){
+ .panorama:before{transform:translateX(-91%) scaleX(-1)}
+ .hero .land .rider{position:relative;-webkit-mask-image:linear-gradient(to right,transparent,#000 8.9%);mask-image:linear-gradient(to right,transparent,#000 8.9%)}
 }
 
 </style></head>
@@ -991,61 +1004,7 @@ footer .foot a:hover{color:var(--lime)}
 <div class="stage" role="img" aria-label="A woman on horseback rides across a moonlit dune to stand beside a lone rider.">
  <div class="plateau">
   <div class="land"><div class="panorama"><img class="rider" src="story-rider.png" width="1536" height="1024" fetchpriority="high" alt="">
-  <svg class="companion" aria-hidden="true" viewBox="0 0 1536 1024" fill="#080e14" xmlns="http://www.w3.org/2000/svg">
- <defs>
-  <linearGradient id="hide" x1=".2" y1="0" x2=".39" y2="1"><stop stop-color="#374149"/><stop offset=".13" stop-color="#17212b"/><stop offset=".47" stop-color="#0e151d"/><stop offset=".8" stop-color="#090f15"/><stop offset="1" stop-color="#060b11"/></linearGradient>
-  <linearGradient id="neck" x1=".8" y1="0" x2=".34" y2=".73"><stop stop-color="#2f363b"/><stop offset=".13" stop-color="#121a22"/><stop offset=".72" stop-color="#090f16"/><stop offset="1" stop-color="#161e25" stop-opacity="0"/></linearGradient>
-  <linearGradient id="silk" x1=".16" y1=".17" x2=".79" y2=".5"><stop stop-color="#78685b"/><stop offset=".07" stop-color="#2f3337"/><stop offset=".28" stop-color="#18212b"/><stop offset=".58" stop-color="#101822"/><stop offset="1" stop-color="#080d14"/></linearGradient>
-  <linearGradient id="hem" x1="0" x2=".43"><stop stop-color="#575552"/><stop offset="1" stop-color="#10161b"/></linearGradient>
-  <linearGradient id="thread"><stop stop-color="#9f7d55" stop-opacity="0"/><stop offset=".5" stop-color="#e7be8c"/><stop offset="1" stop-color="#c5a06a" stop-opacity="0"/></linearGradient>
-  <radialGradient id="step"><stop stop-color="#dfc9ac" stop-opacity=".52"/><stop offset="1" stop-color="#acb9bb" stop-opacity="0"/></radialGradient>
- </defs>
- <g id="steps"></g>
- <g id="traveller" transform="translate(-999 808)">
-  <ellipse rx="113" ry="4" fill="#03060a" opacity=".62"/>
-  <g id="far-legs" fill="#070c11"></g>
-  <g id="mount">
-   <g id="tail">
-    <path d="M-77-127 C-108-140-105-94-141-91 Q-171-89-186-58 Q-169-78-143-76 Q-175-68-195-37 Q-172-55-147-53 Q-161-47-177-34 C-132-50-107-51-95-90 L-87-103Z" fill="url(#hide)"/>
-    <path d="M-84-127C-123-121-92-100-155-84Q-171-80-184-62 M-94-121 Q-114-92-144-95T-185-79 M-85-114C-112-27-151-68-201-33 M-134-63 Q-178-61-200-41 M-93-108C-113-41-147-60-168-32 M-116-93Q-147-78-158-80T-205-46 M-99-98Q-99-62-149-49" stroke="#111820" fill="none" stroke-width="1.1"/>
-    <path d="M-78-127 C-107-140-107-95-141-91 Q-173-91-189-61 M-101-116Q-115-86-162-94" fill="none" stroke="url(#thread)" stroke-width="1.3"/>
-   </g>
-   <path fill="url(#hide)" d="M-90-123 Q-79-137-52-130 Q-11-117 21-135 L43-156 L63-123 Q72-93 46-82 Q-3-56-53-82 Q-80-75-91-89 Q-101-110-90-123Z"/>
-   <path fill="none" stroke="url(#thread)" stroke-width="1.1" d="M-97-106Q-95-143-52-130T21-135"/>
-   <path d="M-77-124 Q-64-116-55-86 Q-62-118-77-124 M24-130 Q15-96 32-74 L38-80 Q25-99 31-135Z" fill="#050b11" opacity=".74"/>
-   <path d="M-51-131Q-54-116-48-98Q-29-92 15-107L20-136Z" fill="#080b0e" stroke="#715943" stroke-width=".75"/>
-  </g>
-  <g id="near-legs" fill="#0e161d"></g>
-  <g id="bridle">
-   <path d="M12-128 C19-140 35-187 74-189 Q60-192 46-186 Q28-177 23-178 Q29-175 35-177 Q22-159 8-158 L18-157 L-2-144Z" fill="#121821"/>
-   <path d="M10-125 Q30-194 80-186 M12-144 Q22-143 36-171 T75-189 M32-174 Q17-155 8-151" fill="none" stroke="#192029" stroke-width="1.8"/>
-   <path d="M23-151Q33-191 76-187 M69-188 Q54-195 33-178 M51-185 Q32-169 22-170" fill="none" stroke="url(#thread)" stroke-width="1.5"/>
-   <path d="M7-128 Q25-140 31-155 Q48-189 76-186 L83-196 L83-185 L89-194 Q89-186 87-183 Q94-181 93-169 Q100-153 114-139 Q118-134 113-130 L107-127 L98-128 L94-132 Q88-133 78-143 Q69-138 64-151 Q60-151 58-137 L62-115 Q60-86 41-81 L13-84Z" fill="url(#neck)"/>
-   <path d="M66-156 Q66-172 83-162 Q86-155 78-146 Q67-143 66-156 M87-162 Q91-157 109-137L97-136Z" fill="#0d1319"/>
-   <path d="M84-168l5 1-4 1Z" fill="#929082" opacity=".6"/>
-   <path d="M30-153Q48-189 76-186 L83-196 M89-194Q89-186 87-183Q94-181 93-169L107-147" stroke="url(#thread)" stroke-width="1" fill="none"/>
-   <path d="M76-185 L101-133 M99-143L108-148 M103-136Q94-117 35-144Q87-110 105-132 M77-184Q72-161 89-144" stroke="#080b0f" stroke-width="1.25" fill="none"/>
-   <circle cx="103" cy="-134" r="1.45" fill="#ae8f62"/>
-  </g>
-  <g id="passenger">
-   <path d="M-13-200 L-12-213 Q-6-228 6-222 Q11-221 13-212 L13-209 L16-204 L13-203 Q15-196 8-196 L8-190 L2-188Z" fill="#0b1015"/>
-   <path d="M-13-200 Q-26-187-25-162 Q-26-140-57-123 Q-74-118-85-122 Q-74-114-62-115 Q-100-89-123-82 Q-88-83-68-94 Q-89-77-109-72 Q-83-69-41-89 Q-19-81 5-58 L15-52 L25-55 L21-62 L13-65 Q28-85 23-106 Q32-129 12-134 L9-162 Q21-179 9-191Z" fill="url(#silk)"/>
-   <path d="M-16-184 Q-20-146-45-125 Q-12-144-12-176 M-70-95Q-53-102-23-136 Q-30-109-70-95 M-60-84 Q-10-106-1-138 Q-8-91-60-84 M-5-121Q-15-84 7-64 Q-3-100 18-116Q4-115-6-129" fill="#080d15" opacity=".86"/>
-   <path d="M-20-162 Q-26-140-57-123 Q-74-118-85-122 M-99-88 Q-46-106-31-132" fill="none" stroke="url(#thread)" stroke-width="1"/>
-   <path d="M-6-188Q4-187 7-175 L15-154 L34-149 L44-143 L42-139 L34-139 L30-141 Q12-139 4-144 L-7-160Z" fill="#080e14"/>
-   <path d="M-4-185Q2-186 6-175L14-154L34-149M31-149L29-141" fill="none" stroke="#786049" stroke-width=".8"/>
-   <g id="veil">
-    <path d="M-3-203 Q-22-193-42-199Q-60-204-85-190 Q-77-190-68-189 Q-88-182-107-184 Q-80-174-61-181 C-45-186-21-165-6-190Z" fill="url(#silk)"/>
-    <path d="M-3-202 Q-22-193-42-199Q-60-204-85-190 M-28-193Q-39-200-61-193T-109-185" stroke="url(#thread)" stroke-width="1.6" fill="none"/>
-    <path d="M-2-196Q-23-171-43-185Q-65-199-86-179Q-51-192-41-177Q-13-162-2-196" fill="url(#hem)"/>
-   </g>
-   <path d="M11-218 Q5-228-8-222 Q-16-217-15-206 Q-17-197-27-191 Q-18-192-16-186 L-27-176 Q-4-172 13-189 L4-201 Q0-215 11-218" fill="url(#silk)"/>
-   <path d="M11-218Q5-228-8-222Q-16-217-15-206 Q-17-197-27-191 M-11-215 Q-8-203-19-197" fill="none" stroke="#ddba8b" stroke-width="1.1"/>
-   <path d="M-16-186 Q2-192 4-202 Q-3-183-23-181 M-18-173Q6-182 9-191 Q2-177-18-173" fill="#4d4943"/>
-  </g>
- </g>
-</svg>
-<div class="sand"></div></div>
+  <canvas class="passage" width="672" height="456" aria-hidden="true"></canvas><img hidden class="source-frame" alt="" decoding="async" src="story-passage-0.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-1.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-2.webp"><img hidden class="source-frame" alt="" decoding="async" src="story-passage-3.webp"><div class="sand"></div></div>
   <svg class="tracks" viewBox="0 0 600 300" fill="none">
    <g class="track track-a" transform="rotate(19 300 150)">
     <ellipse cx="300" cy="150" rx="280" ry="69" stroke="#f5eac9" stroke-width=".85" pathLength="1"/>
@@ -1300,101 +1259,140 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
 </script><script>
 (()=>{
  const $=s=>document.querySelector(s);
- const hero=$('.hero'),motion=matchMedia('(prefers-reduced-motion:reduce)'), ns='http://www.w3.org/2000/svg';
- const pair=$('#traveller'),land=$('.land'),mount=$('#mount'),tail=$('#tail'),bridle=$('#bridle'),passenger=$('#passenger'),veil=$('#veil'),stage=$('.stage'),plate=$('.plateau');
- $(".panorama").style.setProperty("--dunes","url("+$(".rider").src+")");
- const change=(node,key,value)=>node.setAttribute(key,value);
- const move=(node,value)=>change(node,'transform',value);
- const smooth=t=>t*t*(3-2*t), clamp=t=>Math.max(0,Math.min(1,t)),pi=Math.PI;
- const active=$('#replay');
- const legs=[0,1,2,3].map(i=>{
-   const path=document.createElementNS(ns,'path'),sand=document.createElementNS(ns,'ellipse');
-   $('#'+(i<2?'far':'near')+'-legs').append(path);
-   if(i>=2)path.setAttribute('fill','url(#hide)');
-   $('#steps').append(sand);change(sand,'fill','url(#step)');
-   return {path,sand,front:i%2,phase:[.5,.25,0,.75][i],foot:[-51,33,-84,59][i]};
- });
- const live=()=>{
-   const key=(hero.classList.contains('together')?'pair':'solo')+(hero.classList.contains('dim')?'-dim':'');
-   for(const el of document.querySelectorAll('.verse p')){
-     change(el,'aria-hidden',String(el.dataset.cue!==key));
-   }
+ const hero=$('.hero'), stage=$('.stage'), plate=$('.plateau'), land=$('.land');
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)'), replay=$('#replay');
+ const screen=$('.passage'),ctx=screen.getContext('2d'), sheets=[...document.querySelectorAll('.source-frame')];
+ const pi=Math.PI, span=122,scale=.968, stop=1.55, distance=span*stop/2, end=511, resolution=1.5;
+ const clamp=t=>Math.min(1,Math.max(0,t)),smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+ const ridge=x=>{
+   const points=[[-364,813],[-195,820],[0,810],[80,815],[195,823],[263,821],[360,815],[424,813],[508,810],[572,809],[674,808]];
+   const n=points.findIndex(a=>a[0]>x); if(n<1)return 810;
+   const [a,b]=points[n-1],[c,d]=points[n];return b+(x-a)/(c-a)*(d-b);
  };
- $('#dimmer').addEventListener('click',live);
- const setPair=on=>{hero.classList.toggle('together',on);live()};
- // A full stride advances the ground by the same distance as a planted hoof.
- function drawLeg(l,dist,strength,bob,x,y,scale){
-   const u=(dist/116+l.phase)%1,plant=.605,air=clamp((u-plant)/(1-plant)),lift=Math.sin(pi*air),dir=l.front?1:-1;
-   const extension=116*plant*(u<plant?.5-u/plant:smooth(air)-.5);
-   const foot=l.foot+(extension+((l.front?46:-70)-l.foot)*.77)*strength, sole=-lift*strength*(l.front?25:20);
-   const toe=foot+lift*strength*(air<.5?1:4),ankle=foot+3+lift*strength*3;
-   const top=l.front?41:-69,hip=top+(l.front?-2:2)*strength,root=-105+bob;
-   const joint=(foot-hip)*.49+hip+(l.front?4:-13)+dir*lift*19*strength;
-   const knee=-49+sole*.62+bob*.45,elbow=hip+(l.front?-5:13)+(foot-hip)*.22,elbowY=-76+sole*.4+bob;
-   const a=sole-10;
-   change(l.path,'d',[
-    'M',top-19,root-9,'Q',top-23,root+8,elbow-10,elbowY,
-    'L',joint-5,knee-5,'Q',joint-6,knee,joint-4,knee+6,
-    'L',ankle-4,a-2,'Q',ankle-6,a,ankle-4,a+4,
-    'L',toe-5,sole,'L',toe+7,sole,'Q',toe+7,sole-4,ankle+3,a+3,
-    'Q',ankle+4,a,ankle+3,a-2,'L',joint+4,knee+6,'Q',joint+6,knee,joint+5,knee-5,
-    'L',elbow+9,elbowY,'Q',top+14,root+10,top+19,root-2,'Q',top+17,root-30,top-19,root-9,'Z'
-   ].join(' '));
-   const impact=u<.23?u/.23:1;
-   change(l.sand,'cx',x+(foot-impact*32)*scale);change(l.sand,'cy',y-impact*12);
-   change(l.sand,'rx',12+impact*42);change(l.sand,'ry',3+impact*9);change(l.sand,'opacity',(1-impact)*strength*.57);
+ const stride=t=>{
+   if(t<0)return t*span;
+   const q=clamp(t/stop);return span*stop*(q-q*q*q+.5*q*q*q*q);
+ };
+ const world=t=>end+(stride(t)-distance)*scale;
+ const loaded=im=>im&&im.complete&&im.naturalWidth>0;
+ const ready=im=>im.decode?im.decode():new Promise((ok,err)=>{if(loaded(im))ok();else{im.onload=ok;im.onerror=err}});
+ const ground=$('.rider');
+ $('.panorama').style.setProperty('--dunes','url('+ground.src+')');
+ function lines(){
+   const key=(hero.classList.contains('together')?'pair':'solo')+(hero.classList.contains('dim')?'-dim':'');
+   for(const p of document.querySelectorAll('.verse p'))p.setAttribute('aria-hidden',String(p.dataset.cue!==key));
  }
- const end=515;
- function pose(x,dist,strength,progress){
-   const pan=smooth(clamp((progress-.12)/.88)),scale=.924+.045*pan,phase=dist*2*pi/116;
-   const bob=Math.cos(phase*2+.2)*2.05*strength,sway=Math.sin(phase)*strength;
-   const y=808+(1-pan)*8;
-   land.style.setProperty('--shift',pan*9.25+'%');
-   land.style.setProperty('--orbit-shift',-pan*7.55+'%');
-   land.style.setProperty('--orbit-scale',String(1+pan*.32));
-   move(pair,'translate('+x+' '+y+') scale('+scale+')');
-   move(mount,'translate(0 '+bob+')');
-   move(tail,'rotate('+(sway*5)+' -82 -121)');
-   move(bridle,'translate(0 '+bob+') rotate('+(sway*3.2)+' 30 -115)');
-   move(passenger,'translate(0 '+(bob*.76)+') rotate('+sway*1.7+' 1 -131)');
-   move(veil,'rotate('+(Math.cos(phase*1.5)*4*strength)+' -10 -192)');
-   legs.forEach(l=>drawLeg(l,dist,strength,bob,x,y,scale));
+ $('#dimmer').addEventListener('click',lines);
+ function together(on){
+   if(hero.classList.contains('together')===on)return;
+   hero.classList.toggle('together',on);
+   lines();
  }
- let frame=0,last=0,elapsed=0,from=0,length=0,seconds=0,delay=0,finished=false,visible=true;
- function finish(){
-   cancelAnimationFrame(frame);frame=0;finished=true;pose(end,length,0,1);setPair(true);hero.classList.remove('walking');hero.classList.add('at-rest');
+ function ellipse(x,y,w,h,c){
+   ctx.save();ctx.translate(x,y);ctx.scale(w,h);
+   const g=ctx.createRadialGradient(0,0,0,0,0,1);
+   g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
  }
- function tick(t){
-   frame=0;
-   if(document.hidden||!visible||finished){last=0;return}
-   if(last)elapsed+=Math.min(100,t-last);
-   last=t;
-   const p=clamp((elapsed-delay)/(seconds*1000));
-   if(p>=1){finish();return}
-   if(p>0){
-    hero.classList.toggle('walking',p<.89);
-    // A constant walk settles gently through the final half stride.
-    const f=p<.78?p/.89:(.78+.22*(1-((1-p)/.22)**2)*.5)/.89;
-    const strength=1-smooth(clamp((f-.9)/.1));
-    pose(from+length*f,length*f,strength,f);
-    if(p>.89&&!hero.classList.contains('together'))setPair(true);
+ // Landings are absolute points in scene space. Wind carries a light veil of sand west.
+ function dust(phase,pos,baseY){
+   for(let i=0;i<4;i++){
+     const last=[1,1.25,1.5,.75][i],offset=[-95,61,-61,35][i];
+     const foot=Math.min(last,Math.floor(phase-i*.25)+i*.25);
+     const age=phase-foot; if(age>.72)continue;
+     const spot=foot===last?end+offset*scale:world(foot+.3175)+(i%2?46:-76)*scale;
+     const strong=(1-smooth((foot-.2)/1.4))*.86+.14;
+     const x=spot-pos,h=ridge(spot)-baseY;
+     const fade=Math.min(1,age*18)*(1-age/.72)*strong;
+     if(age<.62)ellipse(x,h,12,2,'rgba(0,0,0,.69)');
+     if(fade<=0)continue;
+     ellipse(x-age*37,h-age*9,10+age*45,4+age*13,'rgba(223,192,146,'+fade*.17+')');
+     ctx.fillStyle='rgba(249,218,171,'+fade*.38+')';
+     for(let j=1;j<=12;j++){
+       const u=Math.sin(j*53+i*31),v=Math.sin(j*17+i*35);
+       ctx.fillRect(x+u*6-age*(34+24*v),h-Math.max(0,(40+24*u)*age-82*age*age),.65,.53);
+     }
    }
-   frame=requestAnimationFrame(tick);
  }
- function start(again=false){
-   cancelAnimationFrame(frame);frame=0;finished=false;last=0;elapsed=0;delay=again?1300:3600;
-   from=768-stage.clientWidth/plate.clientWidth*768-137;
-   length=end-from;seconds=Math.max(5.1,length/102);
-   if(motion.matches){finish();return}
-   hero.classList.remove('at-rest','walking');setPair(false);
-   pose(from,0,1,0);frame=requestAnimationFrame(tick);
+ function paint(time,idle){
+   const phase=time<0?time-Math.floor(time):time;
+   let index=idle>=0?144+Math.floor((idle%4.2)*48/4.2):Math.min(143,Math.floor(phase*48)+(time<0?0:48));
+   let sheet=sheets[Math.floor(index/48)];
+   if(!loaded(sheet)){sheet=sheets[3];index=144;if(!loaded(sheet))return}
+   const x=world(time),floor=ridge(x)+1.7;
+   const grad=Math.atan((ridge(x+70)-ridge(x-70))/140);
+   screen.style.transform='translate3d('+((x-264)*100/448)+'%,'+((floor-254)*100/304)+'%,0)';
+   ctx.setTransform(resolution,0,0,resolution,264*resolution,254*resolution);
+   ctx.clearRect(-264,-254,448,304);
+   ellipse(-18,1,118,5,'rgba(0,2,4,.8)');
+   if(idle<0)dust(time,x,floor);
+   ctx.save();
+   ctx.beginPath();ctx.moveTo(-250,-252);ctx.lineTo(168,-252);
+   for(let dx=168;dx>=-250;dx-=4)ctx.lineTo(dx,ridge(x+dx)+2-floor);
+   ctx.closePath();ctx.clip();
+   ctx.rotate(grad);ctx.scale(scale,scale);
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
+   const frame=index%48;
+   ctx.drawImage(sheet,frame%6*480,Math.floor(frame/6)*320,480,320,-238,-248,384,256);
+   ctx.restore();
  }
- function resume(){if(!frame&&visible&&!finished&&!document.hidden){last=0;frame=requestAnimationFrame(tick)}}
- if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume()}).observe(hero);
+ let start=-4.9,tempo=1.11,delay=2.78,elapsed=0,last=null,playing=false,visible=true,finished=false,raf=0,idleFrame=-1;
+ function sizePath(){
+   const left=768-stage.clientWidth/Math.max(1,plate.clientWidth)*768-137;
+   start=Math.min(-1.75,((left-end)/scale+distance)/span);
+   tempo=1.035+.15*clamp((start+4.65)/2.75);
+ }
+ function frame(t){
+   const p=smooth((t-start)/(.98-start));
+   land.style.setProperty('--shift',p*9.25+'%');
+   land.style.setProperty('--orbit-shift',-p*7.55+'%');
+   land.style.setProperty('--orbit-scale',1+p*.32);
+   // Ease in on both riders. The camera and terrain share a single transform.
+   $('.stage').style.setProperty('--push',String(1+(reduced.matches?0:.037*smooth((t-start)/(2-start)))));
+   hero.classList.toggle('walking',t>start&&t<1.37);
+   together(t>=1.37);
+   if(t>start)paint(t,-1);
+ }
+ function endShot(){
+   finished=true;idleFrame=-1;frame(2);paint(2,0);hero.classList.add('at-rest');
+ }
+ function tick(ms){
+   raf=0;
+   if(!visible||document.hidden||!playing){last=null;return}
+   if(last!==null)elapsed+=Math.min(.12,(ms-last)/1000);
+   last=ms;
+   const t=start+(elapsed-delay)/tempo;
+   if(t>=2){
+     if(!finished)endShot();
+     const idle=(t-2)*tempo,n=Math.floor(idle*48/4.2);
+     if(n!==idleFrame){paint(2,idle);idleFrame=n}
+   }else if(elapsed>=delay)frame(t);
+   raf=requestAnimationFrame(tick);
+ }
+ function resume(){
+   if(playing&&!raf&&visible&&!document.hidden){last=null;raf=requestAnimationFrame(tick)}
+ }
+ let run=0;
+ function play(again){
+   cancelAnimationFrame(raf);raf=0;playing=false;last=null;elapsed=0;finished=false;
+   delay=again?1.05:2.78;
+   hero.classList.remove('at-rest','walking');
+   screen.style.visibility='hidden';ctx.resetTransform();ctx.clearRect(0,0,screen.width,screen.height);sizePath();frame(start);
+   const current=++run;
+   const loadSet=reduced.matches?[ground,sheets[3]]:[ground,...sheets];
+   Promise.allSettled(loadSet.map(ready)).then(()=>{
+     if(current!==run)return;
+     screen.style.visibility='visible';
+     if(reduced.matches||sheets.slice(0,3).some(im=>!loaded(im))){endShot();return}
+     playing=true;resume();
+   });
+ }
+ if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;resume()}).observe(hero);
  document.addEventListener('visibilitychange',resume);
- active.addEventListener('click',()=>{if(!finished)return;start(true)});
- motion.addEventListener?.('change',()=>{if(motion.matches)finish()});
- start();
+ window.addEventListener('resize',()=>{if(!finished&&elapsed<=delay)sizePath()},{passive:true});
+ replay.addEventListener('click',()=>{if(finished)play(true)});
+ reduced.addEventListener?.('change',()=>play(false));
+ play(false);
 })();
 
 </script></body></html>
