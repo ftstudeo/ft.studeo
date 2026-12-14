@@ -990,9 +990,166 @@ footer .foot a:hover{color:var(--lime)}
  .hero .land .rider{position:relative;-webkit-mask-image:linear-gradient(to right,transparent,#000 8.9%);mask-image:linear-gradient(to right,transparent,#000 8.9%)}
 }
 
-</style></head>
+</style><style>
+/* Let the two scenes share a frame. Keep the document's own scroll and anchors. */
+.thread{position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%;display:none;overflow:visible}
+.interlude{padding-inline:var(--edge)}
+.interlude .night{inset:0}
+#letter{scroll-margin-top:100svh}
+.screening .interlude{min-height:100svh}
+.letter .copy strong{font-weight:500;color:var(--gold)}
+.letter .copy .beat{margin-block:1.1em}
+#letter .letter:before{background:radial-gradient(closest-side,#cc995210,transparent)}
+.prologue{background:#050609}
+.interlude .night{animation:none}
+.interlude blockquote{max-width:14em}
+.interlude blockquote em{color:#e9c28b}
+.work,.anatomy{background-color:transparent}
+.anatomy{background:radial-gradient(ellipse at 90% 76%,#14273655,transparent 60%)}
+footer{background:radial-gradient(ellipse at 50% 54%,#233440,transparent 74%),var(--ink)}
+footer:before{inset:0;background:radial-gradient(ellipse at 50% 47%,#39637e35,transparent 70%)}
+@media (prefers-reduced-motion:no-preference){
+ .flowing .thread{display:block;z-index:1}
+ .flowing .prologue::after{content:'';display:block;height:100svh}
+ .flowing .screening{display:grid;position:sticky;top:var(--pin,0);overflow:clip;isolation:isolate}
+ .flowing .screening>:is(.hero,.interlude){grid-area:1/1;width:100%;min-width:0}
+ .flowing .screening .interlude{align-self:stretch;min-height:0;pointer-events:none;padding-block:0;background:transparent}
+ .flowing .interlude blockquote{pointer-events:none;opacity:var(--quote,0);translate:0 calc(44px * (1 - var(--quote)))}
+ .flowing .interlude blockquote em{opacity:var(--gold-line);translate:0 calc(22px * (1 - var(--gold-line)))}
+ .flowing .screening .interlude{opacity:var(--exposure,0)}
+ .flowing .screening .hero{opacity:var(--landscape,1);height:auto;min-height:max(590px,100svh)}
+ .flowing .hero :is(.inscription,.verse){animation:none;opacity:var(--title);translate:0 calc(-7svh * (1 - var(--title)))}
+ .flowing .hero .inscription{scale:var(--size);transform-origin:0 0}
+ .flowing .hero .tracks{opacity:var(--traces)}
+ .flowing .hero :is(.bottom,#replay){translate:0 calc(12svh * (1 - var(--controls)));filter:opacity(var(--controls))}
+ .flowing .hero[data-away]{visibility:hidden}
+ .flowing .hero[data-quiet] .bottom,.flowing .hero[data-quiet] #replay{visibility:hidden;transition-delay:0s}
+ .flowing .hero[data-away] .passage{visibility:hidden!important}
+ .flowing .letter{border-color:transparent}
+ .flowing .letter::after{width:100%;height:1px;top:-1px;left:0;scale:var(--rule) 1;transform:none;background:linear-gradient(90deg,transparent,#e8c89946 20%,#f4d79a88,#e8c89946 80%,transparent)}
+ .flowing .letter .orb,.flowing .instrument,.flowing .orbit,.flowing .ticks,.flowing footer{animation:none}
+ .flowing .portrait .instrument{opacity:var(--halo)}
+ .flowing .portrait .orbit{transform:rotate(var(--turn))}
+ .flowing .portrait .ticks{transform:rotate(var(--ticks))}
+ .flowing .portrait .art{transform-origin:50% 46%;opacity:var(--portrait);scale:calc(.88 + .12 * var(--portrait))}
+ .flowing .portrait .orb:before{opacity:var(--portrait)}
+ .flowing .portrait .orb:after{background:linear-gradient(transparent 68%,var(--ink) 92%,transparent)}
+ .flowing .letter .note :is(.label,.translation){opacity:var(--portrait)}
+ .flowing .shout .rose{opacity:var(--dial);transform:translate(-50%,-50%) rotate(var(--sweep));mask-image:radial-gradient(closest-side,#0002 32%,#0006 73%,#000 100%)}
+ .flowing .shout .facets{transform-origin:center;transform:rotate(var(--facets))}
+ .flowing .shout .w{transition:none;opacity:var(--lit,.24)}
+ .flowing .shout :is(p,.label){opacity:var(--saying);translate:0 calc(25px * (1 - var(--saying)))}
+ .flowing [data-rise]{opacity:var(--in,1);translate:0 calc(32px * (1 - var(--in,1)))}
+ .flowing .copy .beat{color:var(--paper)}
+ .flowing .rows .plate img{clip-path:inset(0 0 calc(100% * (1 - var(--open,1))) 0);scale:calc(1 + .085 * (1 - var(--open,1)))}
+ .flowing .part .point{opacity:var(--draw,1)}
+ .flowing .work .row:focus-visible .plate img{clip-path:none;scale:1}
+ .flowing [data-rise]:focus-within,.flowing [data-rise]:focus-visible{opacity:1;translate:none}
+ .flowing footer .mark img{clip-path:inset(0 calc((1 - var(--mark,1)) * 100%) 0 0);opacity:var(--mark,1)}
+ .flowing.arabic footer .mark img{clip-path:inset(0 0 0 calc((1 - var(--mark,1)) * 100%))}
+ .flowing footer .mark:focus-visible img{clip-path:none;opacity:1}
+ .flowing footer:before{opacity:var(--mark,1)}
+}
+@media (max-aspect-ratio:5/4),(max-width:740px) and (orientation:portrait){
+ .flowing .screening .hero{min-height:max(552px,100svh)}
+}
+@media(max-width:740px){
+ .screening .interlude{padding-inline:var(--edge)}
+ .flowing .screening .interlude{padding-top:8svh}
+ .interlude blockquote{max-width:100%}
+ .night img{opacity:.85}
+}
+@media(max-height:600px) and (orientation:landscape){
+ .flowing .screening .hero{min-height:max(430px,100svh)}
+ .screening .interlude blockquote{font-size:clamp(28px,5.35vw,55px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .js .shout .w{opacity:1!important}
+ #letter{scroll-margin-top:100svh}
+}
+@media print{
+ .thread,.rail,.glow{display:none!important}
+ .flowing .screening{display:block;position:static}
+ .flowing .prologue:after{display:none}
+ .flowing .screening>*,.flowing [data-rise],.flowing .shout .w{opacity:1!important;visibility:visible!important;translate:none}
+}
+/* A single optical centre keeps the riders aligned with their reflection. */
+.prologue{background:var(--ink)}
+.screening .interlude{isolation:isolate;overflow:hidden}
+.screening .hero{z-index:2}
+.screening .night,.arabic .screening .night,.flowing .screening .night{
+ background:none;animation:none;transform:none;opacity:1;mask-image:none;-webkit-mask-image:none
+}
+.screening .night img,.flowing .screening .night img{
+ position:absolute;inset:50% auto auto 0;width:100%;height:auto;translate:0 -50%;
+ transform:none;scale:1;animation:none;opacity:1;filter:none;transition:filter 1s;
+ mask-image:linear-gradient(transparent,#000 13% 78%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 13% 78%,transparent)
+}
+.screening .night.low img{filter:brightness(.6) saturate(.6)}
+.screening .night:after{background:linear-gradient(0deg,var(--ink),transparent 14% 90%,#04070b52)}
+.screening .interlude blockquote{margin:0 0 0 auto;width:48%;direction:ltr;line-height:1.13;text-wrap:balance}
+html:not(.arabic) .screening .interlude blockquote{font-size:clamp(31px,4.22vw,105px);letter-spacing:-.048em}
+.arabic .screening .interlude blockquote{direction:rtl;line-height:1.49;font-size:clamp(35px,5.2vw,105px)}
+.screening .interlude blockquote em{margin-top:.07em;font-weight:inherit;color:#e7caa0}
+@media(prefers-reduced-motion:no-preference){
+ .flowing .screening .hero{transform-origin:50% 68.5%;will-change:transform,opacity;transform:translate3d(var(--pan-x),var(--pan-y),0) scale(var(--pull))}
+ .flowing .hero[data-away]{pointer-events:none}
+ .flowing .hero[data-away]+.interlude blockquote{pointer-events:auto}
+ .flowing .shout .rose{width:min(64vw,100svh,1300px)}
+ .flowing .shout{min-height:clamp(630px,110svh,1350px);padding-block:clamp(112px,14vh,240px)}
+ .flowing .shout p{font-size:clamp(40px,min(6.3vw,10.1svh),128px);max-width:12em}
+ .flowing .shout .label{margin-bottom:clamp(25px,3.8svh,55px)}
+}
+@media (max-aspect-ratio:1/1) and (orientation:portrait),(max-width:740px) and (orientation:portrait){
+ .screening .night img,.flowing .screening .night img{left:50%;top:35%;width:min(190vw,110svh);max-width:none;translate:-36.13% -50%;mask-image:linear-gradient(transparent,#000 14% 64%,transparent 95%);-webkit-mask-image:linear-gradient(transparent,#000 14% 64%,transparent 95%)}
+ .screening .night:after{background:linear-gradient(0deg,var(--ink) 3%,#06080a82 32%,transparent 56%)}
+ .screening .interlude,.flowing .screening .interlude{padding-block:0}
+ .screening .interlude blockquote,.arabic .screening .interlude blockquote{position:absolute;width:100%;top:70%;left:0;margin:0;text-align:center;transform:translateY(-50%);padding-inline:5vw;line-height:1.16}
+ html:not(.arabic) .screening .interlude blockquote{font-size:clamp(27px,8.1vw,62px)}
+ .arabic .screening .interlude blockquote{font-size:clamp(31px,9.35vw,72px);line-height:1.5}
+ .flowing .shout .rose{width:123vw}
+ .flowing .shout{min-height:94svh}
+ .flowing .shout p{font-size:clamp(33px,9.5vw,74px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .flowing .screening .hero[data-move]{
+   --frame:radial-gradient(ellipse var(--iris) var(--iris-y) at 50% 68%,#000 38%,transparent 100%),
+     linear-gradient(to right,transparent,#000 var(--rim),#000 calc(100% - var(--rim)),transparent),
+     linear-gradient(to bottom,transparent,#000 var(--rim),#000 calc(100% - var(--rim)),transparent);
+   mask-image:var(--frame);-webkit-mask-image:var(--frame);-webkit-mask-composite:source-in;mask-composite:intersect
+ }
+ .flowing .screening .night{translate:var(--drift-x) var(--drift-y);overflow:visible}
+ .flowing .screening .night img{
+   --glass:radial-gradient(ellipse 11% 10% at 36.13% 50%,rgb(0 0 0 / var(--reflection)) 43%,black 93%),
+           linear-gradient(transparent,#000 12% 76%,transparent),linear-gradient(to right,transparent,#000 var(--feather,.01%));
+   mask-image:var(--glass);-webkit-mask-image:var(--glass);-webkit-mask-composite:source-in;mask-composite:intersect
+ }
+
+ .flowing .screening .night{opacity:var(--glass)}
+ .flowing .screening .night:after{background:linear-gradient(0deg,var(--ink),transparent 21%)}
+ .flowing .part .wire{stroke-dasharray:none}
+ .flowing .part svg{clip-path:inset(-12% calc(-5% + (1 - var(--draw,1))*105%) -12% -5%)}
+ .flowing .part:focus-within svg{clip-path:none}
+ .flowing .shout,.flowing .work,.flowing .anatomy{background:none}
+ .flowing .anatomy{position:relative}
+ .flowing .anatomy::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 82% 65%,#14273677,transparent 62%);mask-image:linear-gradient(transparent,#000 24% 72%,transparent)}
+ .flowing .copy,.flowing .sign,.flowing .note :is(.label,.translation){position:relative;z-index:6}
+}
+
+</style>
+</head>
 <body id="top">
 <div class="glow" aria-hidden="true"></div>
+<svg class="thread" focusable="false" aria-hidden="true" fill="none">
+ <defs>
+  <radialGradient id="ember"><stop stop-color="#ffecac" stop-opacity=".59"/><stop offset=".2" stop-color="#ffbe59" stop-opacity=".22"/><stop offset="1" stop-color="#dc8837" stop-opacity="0"/></radialGradient>
+ </defs>
+ <circle class="echo-ring" stroke="#e1ccb4" stroke-width=".85"/>
+ <g class="spark">
+  <path class="wake" stroke="#ead6ac" stroke-width=".9" stroke-linecap="round" opacity=".57"/>
+  <g class="seed"><circle r="39" fill="url(#ember)"/><circle r="7" stroke="#f7dea9" stroke-width=".65" opacity=".58"/><circle class="core" r="3.4" fill="#d7ff43"/></g>
+ </g>
+</svg>
 <div class="rail" aria-hidden="true"><i></i></div>
 <nav aria-label="Story">
 <a class="logo" aria-label="ft. studeo home" href="index.html"><img src="story-wordmark.png" alt="" width="100%" style="display:block"></a>
@@ -1000,6 +1157,7 @@ footer .foot a:hover{color:var(--lime)}
 <div class="tools"><button id="language" lang="ar" dir="rtl" aria-label="اقرأ بالعربية">العربية</button><a class="back" href="#work"><span data-ar="أعمالنا">The work</span> <span aria-hidden="true">↗</span></a></div>
 </nav>
 <main>
+<div class="prologue"><div class="screening">
 <section class="hero" aria-labelledby="light-title">
 <div class="stage" role="img" aria-label="A woman on horseback rides across a moonlit dune to stand beside a lone rider.">
  <div class="plateau">
@@ -1034,10 +1192,11 @@ footer .foot a:hover{color:var(--lime)}
 <a href="#letter"><span data-ar="اقرأ حكايتي">Read my story</span><i aria-hidden="true">↓</i></a>
 </div>
 </section>
-<article id="letter">
 <div class="interlude">
-<div class="night" aria-hidden="true"><img src="zaabit-street.jpg" alt="" width="1254" height="1254" loading="lazy"></div>
-<blockquote>For a second, the screen goes black. <em>That’s my favourite part.</em></blockquote></div>
+<div class="night"><img src="story-reflection.jpg" alt="Two riders reflected in a horse’s eye" width="1536" height="1024" decoding="async"></div>
+<blockquote>They saw me arrive. <em>She saw what it took.</em></blockquote></div>
+</div></div>
+<article id="letter">
 <div class="letter">
 <aside class="note"><div class="label">A note from Muhamed</div>
 <div class="portrait" aria-hidden="true">
@@ -1064,11 +1223,11 @@ footer .foot a:hover{color:var(--lime)}
 </div>
 <p class="translation" data-ar="لكلّ حكاية نور">Every story has its own light.</p></aside>
 <div class="copy">
-<p>I could have shown you two riders from the start. I wanted you to feel the difference she makes when she arrives.<br><br>That’s where I start with a page. What will you still feel when you close it?<br><br>For ft. studeo, I saw an empty street from above. One lamp, blinking. I knew how the camera would dip past it, and how long you would sit in the dark.</p>
+<p>I could have shown you both riders from the start. I wanted you to feel the difference she made when she arrived.</p>
+<p>That pause before she appears is the part I love designing. On the first page of <bdi>ft. studeo</bdi>, it’s the second between the light going out and the letters appearing.</p>
 <p class="beat">Then a little green dot finds <em>its way home<span class="period">.</span></em></p>
-<p>I can spend hours moving one letter, or holding a frame a fraction longer, just for that split second when you wonder what comes next.</p>
-<p>I spelled <strong>ft. studeo</strong> this way on purpose. I wanted it to feel like my handwriting, a little of me in everything I make.</p>
-<p>When I build something for you, I’m looking for your blinking lamp. A detail so unmistakably yours that people know it’s you before they read your name.</p>
+<p>I changed one letter in <bdi>studio</bdi>. When I wrote <strong><bdi>studeo</bdi></strong>, the word felt like my handwriting.</p>
+<p>Today, that dot is my signature. My dream is to build you a place on the web where people recognise you before they read your name.</p>
 <div class="sign" data-ar="محمد">Muhamed</div>
 </div></div>
 </article>
@@ -1081,8 +1240,8 @@ footer .foot a:hover{color:var(--lime)}
 </section>
 
 <section class="work" id="work" aria-labelledby="work-title">
-<div class="label">Lamps already lit</div>
-<h2 id="work-title">Four stories. <em>Four lamps.</em></h2>
+<div class="label">Selected work</div>
+<h2 id="work-title">Four stories. <em>Four signatures.</em></h2>
 <p class="lead">Each one began with a question.</p>
 <div class="rows">
 <a class="row selected" href="https://irsshhhaaaa.github.io/planet-cookies/" target="_blank" rel="noopener"><span class="n" dir="ltr">01</span><span class="t" lang="en" dir="ltr">Planet Cookies</span><span class="question" data-ar="كيف تفتح شهيّة أحدهم لقطعة كوكيز من وراء شاشة؟">How do you make someone crave a cookie through a screen?</span><span class="plate" aria-hidden="true"><img alt="" loading="lazy" src="story-project-1.jpg" width="1280" height="820"></span><span class="k">Live site</span><span class="go" aria-hidden="true">↗</span></a>
@@ -1138,21 +1297,15 @@ light.onclick=()=>{hero.classList.toggle('dim');lightLabel()};
 const translations=[];
 function register(el,translation){if(el)translations.push([el,el.innerHTML,translation])}
 all('[data-ar]').forEach(el=>register(el,el.dataset.ar));
-register($('blockquote'),'للحظة، تسودّ الشاشة. <em>تلك لحظتي المفضّلة.</em>');
+register($('blockquote'),'رأوني حين وصلت. <em>أمّا هي فرأت الطريق كلّه.</em>');
 register($('.note .label'),'رسالة من محمد');
-const letter=[
-'كان بإمكاني أن أُريك الفارسين منذ البداية. أردتُ أن تشعر بما تغيّر حين وصلت هي.<br><br>من هنا أبدأ تصميم أيّ صفحة. ماذا سيبقى فيك بعد أن تُغلقها؟<br><br>حين تخيّلت مدخل <bdi>ft. studeo</bdi> رأيت شارعًا خاليًا من الأعلى، ومصباحًا واحدًا يومض. كنت أعرف كيف ستهبط الكاميرا بمحاذاته، وكم ستبقى في العتمة.',
-'ثم تجد نقطة خضراء صغيرة <em>طريقها إلى البيت<span class="period">.</span></em>',
-'هذا ما أحبّه في التصميم. قد أقضي ساعات أحرّك حرفًا واحدًا، أو أُطيل مشهدًا جزءًا من الثانية، لأمنحك تلك اللحظة القصيرة من الترقّب.',
-'تعمّدتُ أن أكتب اسم <strong><bdi>ft. studeo</bdi></strong> بهذه الطريقة. أردت أن يشبه خطّ يدي، وأن يظلّ في كلّ عمل أقدّمه شيء منّي.',
-'وحين أصمّم لك، أبحث عن مصباحك أنت. عن تفصيلة تشبهك إلى حدّ أن يعرفك الناس قبل أن يقرؤوا اسمك.'
-];
+const letter=["كان بإمكاني أن أُريك الفارسين معًا منذ البداية. أردتُ أن تشعر بما تغيّر حين وصلت هي.", "أحبّ أن أصمّم لحظة الانتظار تلك قبل أن تظهر. وفي الصفحة الأولى من <bdi>ft. studeo</bdi>، هي تلك الثانية بين انطفاء الضوء وظهور الحروف.", "ثمّ تجد نقطة خضراء صغيرة <em>طريقها إلى البيت<span class=\"period\">.</span></em>", "غيّرتُ حرفًا واحدًا في <bdi>studio</bdi>. وحين كتبتُ <strong><bdi>studeo</bdi></strong> شعرتُ أنّ الكلمة تشبه خطّ يدي.", "اليوم، تلك النقطة توقيعي. وحلمي أن أبني لك مكانًا على الإنترنت يشبهك إلى حدّ أن يعرفك الناس قبل أن يقرؤوا اسمك."];
 all('.copy p').forEach((el,i)=>register(el,letter[i]));
 register($('.shout .label'),'روح <bdi>ft. studeo</bdi>');
 const arabicShout='ذاك المشاغب في الصفّ الأخير الذي يجعل الصفّ الأوّل يلتفت إليه.';
 register($('.shout p'),arabicShout.split(' ').map((s,i)=>'<span class="w">'+(i>8?'<em>'+s+'</em>':s)+'</span>').join(' '));
-register($('.work .label'),'مصابيح أضأناها');
-register($('#work-title'),'أربع حكايات. <em>أربعة مصابيح.</em>');
+register($('.work .label'),'أعمال مختارة');
+register($('#work-title'),'أربع حكايات. <em>أربع بصمات.</em>');
 register($('.work .lead'),'بدأت كلّ حكاية بسؤال.');
 all('.row .k').forEach(el=>register(el,'زيارة الموقع'));
 register($('.anatomy .label'),'داخل <bdi>ft. studeo</bdi>');
@@ -1171,21 +1324,181 @@ let arabic=false;
 const shout=$('.shout'),shoutLabel=shout.getAttribute('aria-label');
 let words=all('.shout .w');
 const rail=$('.rail');
-function onScroll(){
- const p=Math.max(0,Math.min(1,scrollY/Math.max(1,html.scrollHeight-innerHeight)));
- html.style.setProperty('--p',p.toFixed(4));
- rail.classList.toggle('off',p>.985);
- const r=shout.getBoundingClientRect();
- const progress=Math.min(1,Math.max(0,(innerHeight*.9-r.top)/(.68*r.height)));
- const n=reduce?words.length:Math.round(words.length*progress);
- if(!reduce)shout.style.setProperty('--sweep',(progress*52-26)+'deg');
- words.forEach((w,i)=>w.classList.toggle('on',i<n));
+// Scroll is the single clock for the handoffs. The riders keep their own breathing rhythms.
+const scene=$('.screening'), opening=$('.prologue'), still=$('.night img'), plate=$('.plateau');
+const note=$('.portrait'), copyBlock=$('.letter'), dial=$('.rose'), signature=$('.sign');
+const glint=$('.spark'), tail=$('.wake'), point=$('.seed'), ring=$('.echo-ring');
+const footer=$('footer'), projectGrid=$('.rows'), panels=all('.work .row'), parts=all('.anatomy .part');
+const chapters=all('.work>.label,.anatomy>.label,footer .cta .label');
+const split=matchMedia('(min-width:941px) and (hover:hover) and (pointer:fine)');
+const rising=all('.copy p,.sign,.work>.label,.work h2,.work>.lead,.anatomy>.label,.anatomy h2,.anatomy .part,.play,footer .cta,footer .sub');
+const rect=el=>el.getBoundingClientRect();
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
+function ease(a,b,x){const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
+const set=(el,key,value)=>el.style.setProperty('--'+key,typeof value==='number'?value.toFixed(4):value);
+const pt=(x,y)=>({x,y});
+const arc=(c,r,degrees)=>pt(c.x+r*Math.cos(degrees*Math.PI/180),c.y+r*Math.sin(degrees*Math.PI/180));
+const blend=(a,b,q)=>pt(mix(a.x,b.x,q),mix(a.y,b.y,q));
+function flight(a,via,b,t,alpha){
+ const path=q=>blend(blend(a,via,q),blend(via,b,q),q);
+ const pos=path(t),from=Math.max(0,t-.28*(1-t*t));
+ const start=path(from),mid=blend(blend(a,via,from),blend(via,b,from),t);
+ glint.style.opacity=alpha;
+ point.setAttribute('transform','translate('+pos.x+' '+pos.y+')');
+ tail.setAttribute('d','M'+start.x+' '+start.y+' Q'+mid.x+' '+mid.y+' '+pos.x+' '+pos.y);
 }
+function circle(c,r,alpha){
+ ring.setAttribute('cx',c.x);ring.setAttribute('cy',c.y);
+ ring.setAttribute('r',r);ring.style.opacity=alpha;
+}
+let raf=0,measure=true,metrics=[],lastStep=-1;
+function onScroll(){if(!raf)raf=requestAnimationFrame(paintFlow)}
+function refresh(){measure=true;lastStep=-1;onScroll()}
+function position(el){
+ let y=0;
+ for(let item=el;item;item=item.offsetParent)y+=item.offsetTop;
+ return y;
+}
+function setupFlow(){
+ rising.forEach(el=>el.setAttribute('data-rise',''));
+ const reset=()=>{
+  html.classList.toggle('flowing',!motion.matches);
+  hero.removeAttribute('data-away');hero.removeAttribute('data-quiet');
+  hero.sceneProgress=0;hero.dispatchEvent(new Event('scene-return'));
+  lastStep=-1;refresh()
+ };
+ reset();
+ motion.addEventListener?.('change',reset);
+ split.addEventListener?.('change',refresh);
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('resize',refresh,{passive:true});
+ addEventListener('pageshow',refresh);
+ document.addEventListener('toggle',refresh,true);
+ document.fonts.ready.then(refresh);
+ if('ResizeObserver' in window){
+  const watch=new ResizeObserver(refresh);
+  [scene,opening,copyBlock,shout,projectGrid,$('.work'),$('.anatomy'),footer].forEach(el=>watch.observe(el));
+ }
+}
+function paintFlow(){
+ raf=0;
+ const y=window.scrollY,H=innerHeight,W=html.clientWidth;
+ const maxY=Math.max(1,html.scrollHeight-H),progress=clamp(y/maxY);
+ set(rail,'p',progress);rail.classList.toggle('off',progress>.985);
+ if(motion.matches)return;
+ if(measure){
+  metrics=rising.map(el=>({el,y:position(el)}));
+  for(const label of chapters)label.home=position(label)+label.offsetHeight/2;
+  measure=false;
+ }
+ const h=scene.offsetHeight,limit=opening.offsetHeight-h;
+ const dist=Math.max(0,h-limit),step=clamp((y-dist)/Math.max(1,limit));
+ const shot=rect(scene),image=rect(still),letterBox=rect(copyBlock),photo=rect(note),motto=rect(shout);
+ const grid=rect(projectGrid),bottom=rect(footer),rowBounds=panels.map(rect),signBox=rect(signature);
+ const mobilePhoto=matchMedia("(orientation:portrait)").matches;
+ const pivot=pt(mobilePhoto?W*.5:image.width*.3613,shot.top+shot.height*(mobilePhoto?.35:.5));
+ const moon=pt(image.left+image.width*.393,image.top+image.height*.453);
+ const portrait=pt(photo.left+.5*photo.width,photo.top+.46*photo.height);
+ const dialMid=pt(W*.5,motto.top+.5*motto.height);
+ const rr=dial.clientWidth*283/600,pr=photo.width*.439;
+ const pull=ease(.135,.57,step);
+ const zoom=mix(1,Math.min(.47,image.width*.062/(plate.clientWidth*.303)),pull);
+ const arrive=ease(1.05,.35,letterBox.top/H);
+ const hand=ease(.76,.04,motto.top/H);
+ const reading=ease(1.05,.13,dialMid.y/H);
+ const readingAngle=-26+reading*60;
+ const turn=-20+ease(1,-.65,letterBox.top/H)*98;
+ const isSmall=W<=740;
+ const margin=(W-grid.width)/2;
+ set(scene,'pin',-dist+'px');
+ if(step!==lastStep||step<1){
+   lastStep=step;
+   hero.sceneProgress=ease(.015,.41,step);
+   const away=step>=.72,wasAway=hero.hasAttribute('data-away');
+   hero.toggleAttribute('data-quiet',step>.145);
+   hero.toggleAttribute('data-move',step>.045&&step<.72);
+   hero.toggleAttribute('data-away',away);
+   if(wasAway&&!away)hero.dispatchEvent(new Event('scene-return'));
+   set(scene,'controls',1-ease(0,.145,step));
+   set(scene,'title',1-ease(.01,.245,step));
+   set(scene,'size',1+.07*ease(0,.24,step));
+   set(scene,'traces',1-ease(.065,.365,step));
+   set(scene,'landscape',1-ease(.563,.665,step));
+   set(scene,'exposure',ease(.19,.5,step));
+   set(scene,'rim',(.02+12*ease(.045,.22,step))+'%');
+   set(scene,'reflection',ease(.594,.672,step));
+   const dx=pivot.x-W*.5,dy=pivot.y-shot.top-.685*h;
+   const travel=ease(.11,.53,step);
+   set(scene,'drift-x',(dx*(travel-1))+'px');
+   set(scene,'drift-y',(dy*(travel-1))+'px');
+   set(scene,'feather',Math.max(.001,18*(1-travel))+'%');
+   set(scene,'iris',mix(191,47,ease(.045,.38,step))+'%');
+   set(scene,'iris-y',mix(191,30,ease(.045,.38,step))+'%');
+   set(scene,'pan-x',(dx*travel)+'px');
+   set(scene,'pan-y',(dy*travel)+'px');
+   set(scene,'pull',zoom);
+ }
+ const leave=ease(.94,.25,letterBox.top/H);
+ set(scene,'quote',ease(.54,.79,step)*(1-leave));
+ set(scene,'gold-line',ease(.71,.945,step));
+ set(scene,'glass',1-leave);
+ set(copyBlock,'rule',ease(1,.52,letterBox.top/H));
+ set(note.parentElement,'portrait',ease(.06,.89,arrive)*(1-ease(.02,.72,hand)));
+ set(note,'halo',ease(.44,1,arrive)*(1-ease(.01,.62,hand)));
+ set(note,'turn',turn+'deg');set(note,'ticks',(-turn*.3)+'deg');
+ set(shout,'dial',ease(.34,.935,hand)*(1-ease(.13,-.58,dialMid.y/H)));
+ set(shout,'saying',ease(1.06,.68,dialMid.y/H)*(1-ease(.13,-.36,dialMid.y/H)));
+ set(shout,'sweep',readingAngle+'deg');set(shout,'facets',(-readingAngle*1.53)+'deg');
+ const sentence=ease(.91,.46,dialMid.y/H);
+ words.forEach((w,i)=>set(w,'lit',.24+.76*ease(i,i+2.5,sentence*(words.length+1.5))));
+ glint.style.opacity=ring.style.opacity=0;
+ // The same crescent, portrait dial and compass share an orbit in viewport coordinates.
+ if(arrive>0&&arrive<1){
+   const a=blend(moon,portrait,arrive);
+   const r=mix(3,pr,arrive);
+   const opacity=ease(0,.17,arrive)*(1-ease(.72,1,arrive));
+   circle(a,r,opacity*.6);
+   const end=arc(a,r,turn-42-160*(1-arrive));
+   flight(end,end,end,1,opacity);
+ }else if(hand>0&&hand<1){
+   const begin=isSmall?pt(arabic?signBox.right-32:signBox.left+32,signBox.top+signBox.height*.5):portrait;
+   const r=isSmall?2:pr,mid=blend(begin,dialMid,hand),radius=mix(r,rr,hand);
+   const opacity=ease(0,.25,hand)*(1-ease(.71,1,hand));
+   circle(mid,radius,.31*opacity);
+   const anchor=arc(mid,radius,mix(turn-42,readingAngle-90,hand)-212*Math.sin(Math.PI*hand));
+   flight(anchor,anchor,anchor,1,opacity);
+ }
+ // Catch the lower arc of the compass, then return the point of light to
+ // the leading edge of each chapter. The path mirrors in Arabic.
+ for(const [i,label] of chapters.entries()){
+   const destY=label.home-y;
+   const duration=Math.min(H*.31,i===0?310:185);
+   const amount=ease(H*.77+duration,H*.77,destY);
+   if(amount<=0||amount>=1)continue;
+   const target=pt(arabic?W-margin-3:margin+3,destY);
+   const start=i===0?arc(dialMid,rr,arabic?54:126):pt(target.x,target.y-duration);
+   const bend=pt(target.x+(arabic?1:-1)*margin*.52,target.y-duration*.64);
+   const power=ease(0,.23,amount)*(1-ease(.86,1,amount));
+   flight(start,bend,target,amount,power);
+ }
+ for(const {el,y:top} of metrics){
+   const amount=Math.max(ease(1,.795,(top-y)/H),ease(maxY-110,maxY,y));
+   set(el,'in',amount);
+   if(el.classList.contains('part'))set(el,'draw',ease(.04,1,amount));
+ }
+ for(let i=0;i<panels.length;i++){
+   const bounds=split.matches?grid:rowBounds[i];
+   set(panels[i],'open',ease(.997,.55,bounds.top/H));
+ }
+ set(footer,'mark',ease(0,.94,(H-bottom.top)/Math.min(bottom.height,H)));
+}
+
 function switchLanguage(ar){
  arabic=ar;
  html.lang=ar?'ar':'en';
+ $('.night img').alt=ar?'انعكاس الفارسين في عين حصان':'Two riders reflected in a horse’s eye';
  $('.stage').setAttribute('aria-label',ar?'تقترب فارسة عبر الكثبان تحت ضوء القمر وتقف بجانب الفارس.':'A woman on horseback rides across a moonlit dune to stand beside a lone rider.');
- all('article,.work,.shout,.anatomy,footer').forEach(el=>el.dir=ar?'rtl':'ltr');
+ all('article,.interlude,.work,.shout,.anatomy,footer').forEach(el=>el.dir=ar?'rtl':'ltr');
  all('.mark,.logo').forEach(el=>el.setAttribute('aria-label',ar?'الصفحة الرئيسية لـ ft. studeo':'ft. studeo home'));
  html.classList.toggle('arabic',ar);
  language.textContent=ar?'English':'العربية';
@@ -1193,19 +1506,12 @@ function switchLanguage(ar){
  language.setAttribute('aria-label',ar?'Read in English':'اقرأ بالعربية');
  translations.forEach(([el,en,arText])=>{el.innerHTML=ar?arText:en});
  shout.setAttribute('aria-label',ar?arabicShout:shoutLabel);
- words=all('.shout .w');lightLabel();onScroll();
+ words=all('.shout .w');lightLabel();refresh();
 }
 language.onclick=()=>{switchLanguage(!arabic);try{sessionStorage.setItem('lumen-language',arabic?'ar':'en')}catch{}};
 try{if(sessionStorage.getItem('lumen-language')==='ar')switchLanguage(true)}catch{}
-window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
-document.fonts.ready.then(onScroll);onScroll();
-if(!reduce && 'IntersectionObserver' in window){
- const io=new IntersectionObserver(entries=>{
-   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('waiting','enter');io.unobserve(e.target)}})
- },{rootMargin:'0px 0px 4% 0px'});
- all('blockquote,.copy p,.sign,.work .lead,.row,.cta h2,.sub,.mark').forEach(el=>{
-  el.classList.add('waiting');io.observe(el);
- });
+setupFlow();
+if(!motion.matches){
  const glow=$('.glow');
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   let tx,ty,x,y,frame;
@@ -1400,8 +1706,10 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
  }
  function tick(ms){
    raf=0;
-   if(!visible||document.hidden||!playing){last=null;return}
+   if(!visible||hero.hasAttribute('data-away')||document.hidden||!playing){last=null;return}
    if(last!==null)elapsed+=Math.min(.12,(ms-last)/1000);
+   // Scrubbing early carries the approach into the matching reflection.
+   elapsed=Math.max(elapsed,(delay+tempo*(2-start))*(hero.sceneProgress||0));
    last=ms;
    const t=start+(elapsed-delay)/tempo;
    if(t>=2){
@@ -1441,7 +1749,7 @@ document.addEventListener('visibilitychange',()=>{document.title=document.hidden
    });
  }
  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;resume()}).observe(hero);
- document.addEventListener('visibilitychange',resume);
+ document.addEventListener('visibilitychange',resume);hero.addEventListener('scene-return',resume);
  window.addEventListener('resize',()=>{if(!finished&&elapsed<=delay)sizePath()},{passive:true});
  replay.addEventListener('click',()=>{if(finished)play(true)});
  reduced.addEventListener?.('change',()=>play(false));
